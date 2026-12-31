@@ -8,6 +8,7 @@ import { Records } from "./components/Records";
 import { Progress } from "./components/Progress";
 import { Footer } from "./components/Footer";
 import { jobs, degrees } from "./data";
+import { RecordsExperience } from "./components/RecordsExperience";
 const Gallery = lazy(() => import("./components/Gallery"));
 export const App = () => {
   useEffect(() => {
@@ -31,7 +32,7 @@ export const App = () => {
         <div className="wrap">
           <Work />
           <div className="histories">
-            <Records title="Experience" label="02 / Career" rows={jobs} />
+            <RecordsExperience title="Experience" label="02 / Career" rows={jobs} />
             <Records title="Education" label="03 / Academics" rows={degrees} />
           </div>
           <Suspense fallback={<div id="Gallery" />}>
