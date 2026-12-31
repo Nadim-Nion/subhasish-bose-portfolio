@@ -1,8 +1,7 @@
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, FileText } from "lucide-react";
-import cv from "../assets/Subhasish-Bose-CV.pdf";
+import { CVModal } from "./CVModal";
 import { photos } from "../data";
-
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 export const Hero = () => (
   <section className="hero">
     <div>
@@ -23,16 +22,7 @@ export const Hero = () => (
         <a className="line" href="#Experience">
           My experience <ArrowUpRight size={17} />
         </a>
-        <a
-          className="line"
-          href={cv}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="View CV PDF in a new tab"
-        >
-          View CV (PDF)
-          <FileText size={17} aria-hidden="true" />
-        </a>
+        <CVModal />
       </div>
     </div>
     <motion.figure
