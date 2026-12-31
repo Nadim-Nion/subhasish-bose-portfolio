@@ -4,7 +4,8 @@ import { Hero } from "./components/Hero";
 import { Work } from "./components/Work";
 import { Records } from "./components/Records";
 import { Footer } from "./components/Footer";
-import { jobs, degrees } from "./data";
+import {  degrees } from "./data";
+import { Experience } from "./components/Experience";
 const Gallery = lazy(() => import("./components/Gallery"));
 export const App = () => {
   useEffect(() => {
@@ -44,7 +45,8 @@ export const App = () => {
       <main className="wrap">
         <Hero />
         <Work />
-        <Records title="Experience" label="02 / Career" rows={jobs} />
+        {/* <Records title="Experience" label="02 / Career" rows={jobs} /> */}
+        <Experience />
         <Records title="Education" label="03 / Academics" rows={degrees} />
         <Suspense fallback={<div id="Gallery" />}>
           <Gallery />
