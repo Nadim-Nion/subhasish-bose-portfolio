@@ -13,6 +13,8 @@ export const Records = ({
       <h2>{title}</h2>
     </div>
     <div>
+      <span className="rail" aria-hidden />
+      <span className="sr-only">{title}</span>
       {rows.map(([date, name, place, body]) => (
         <article key={name}>
           <i>{date}</i>

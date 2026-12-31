@@ -1,7 +1,9 @@
+import { motion, useScroll } from "framer-motion";
 import { Menu, Moon, Sun, X, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { menu } from "../data";
 export const Header = () => {
+  const { scrollYProgress } = useScroll();
   const root = document.documentElement.classList;
   const [dark, setDark] = useState(root.contains("dark"));
   const [open, setOpen] = useState(false);
@@ -16,8 +18,7 @@ export const Header = () => {
     >
       <div className="wrap flex items-center justify-between">
         <a href="#top" className="brand flex items-center gap-3">
-          <img src="/mark.svg" width="43" height="43" alt="" />
-          Subhasish Bose
+          Subhasish Bose<span>.</span>
         </a>
         <nav className={open ? "open" : ""}>
           {menu.map((n) => (
@@ -52,6 +53,11 @@ export const Header = () => {
           </button>
         </div>
       </div>
+      <motion.span
+        aria-hidden
+        className="nav-progress"
+        style={{ scaleX: scrollYProgress }}
+      />
     </header>
   );
 };

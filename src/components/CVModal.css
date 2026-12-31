@@ -1,0 +1,49 @@
+.cv[open] {
+  display: flex;
+  flex-direction: column;
+  width: min(94vw, 850px);
+  max-width: 94vw;
+  height: 92dvh;
+  max-height: 94dvh;
+  padding: 0;
+  border-radius: 8px;
+  font-size: 18px;
+}
+.cv-bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 6px 12px;
+}
+.cv-bar button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+}
+.cv-bar button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.cv-bar select {
+  border: 1px solid var(--rule);
+  padding: 4px 6px;
+  background: var(--paper);
+  color: inherit;
+}
+.cv-sheet {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #ced6d4;
+  color: #103f39;
+  padding: 8px;
+}
+.cv-sheet canvas {
+  width: 100%;
+  height: auto;
+  background: white;
+}
+.cv-sheet p {
+  color: #103f39;
+  margin: auto;
+}

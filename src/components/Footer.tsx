@@ -1,3 +1,4 @@
+import { Ticker } from "./Ticker";
 export const Footer = () => (
   <footer id="Contact">
     <div className="wrap">
@@ -11,5 +12,6 @@ export const Footer = () => (
         </a>
       </div>
     </div>
+    <Ticker footer />
   </footer>
 );

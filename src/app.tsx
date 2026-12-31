@@ -1,38 +1,21 @@
+import { PointerHalo } from "./components/PointerHalo";
 import { lazy, Suspense, useEffect } from "react";
-import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
+import { Header } from "./components/Header";
+import { Highlights } from "./components/Highlights";
 import { Work } from "./components/Work";
 import { Records } from "./components/Records";
+import { Progress } from "./components/Progress";
 import { Footer } from "./components/Footer";
-import {  degrees } from "./data";
-import { Experience } from "./components/Experience";
+import { jobs, degrees } from "./data";
 const Gallery = lazy(() => import("./components/Gallery"));
 export const App = () => {
   useEffect(() => {
-    let cleanup = () => {},
-      live = true;
-    const media = matchMedia("(prefers-reduced-motion: reduce)");
-    if (!media.matches)
-      import("gsap").then(({ gsap }) => {
-        if (!live) return;
-        const observer = new IntersectionObserver((entries) =>
-          entries.forEach((e) => {
-            if (e.isIntersecting) {
-              if (!media.matches)
-                gsap.from(e.target, {
-                  y: 16,
-                  opacity: 0.35,
-                  duration: 0.5,
-                  clearProps: "all",
-                });
-              observer.unobserve(e.target);
-            }
-          }),
-        );
-        document
-          .querySelectorAll("article,h2")
-          .forEach((el) => observer.observe(el));
-        cleanup = () => observer.disconnect();
+    let live = true,
+      cleanup = () => {};
+    if (!matchMedia("(prefers-reduced-motion:reduce)").matches)
+      import("./reveals").then(({ start }) => {
+        if (live) cleanup = start();
       });
     return () => {
       live = false;
@@ -42,17 +25,23 @@ export const App = () => {
   return (
     <div id="top">
       <Header />
-      <main className="wrap">
+      <main>
         <Hero />
-        <Work />
-        {/* <Records title="Experience" label="02 / Career" rows={jobs} /> */}
-        <Experience />
-        <Records title="Education" label="03 / Academics" rows={degrees} />
-        <Suspense fallback={<div id="Gallery" />}>
-          <Gallery />
-        </Suspense>
+        <Highlights />
+        <div className="wrap">
+          <Work />
+          <div className="histories">
+            <Records title="Experience" label="02 / Career" rows={jobs} />
+            <Records title="Education" label="03 / Academics" rows={degrees} />
+          </div>
+          <Suspense fallback={<div id="Gallery" />}>
+            <Gallery />
+          </Suspense>
+        </div>
       </main>
       <Footer />
+      <Progress />
+      <PointerHalo />
     </div>
   );
 };

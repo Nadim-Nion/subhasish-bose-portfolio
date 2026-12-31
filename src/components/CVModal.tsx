@@ -1,9 +1,9 @@
-import { ChevronLeft, ChevronRight, Download, FileText, X } from "lucide-react";
-import type { PDFDocumentProxy, RenderTask } from "pdfjs-dist";
-import worker from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import { useEffect, useRef, useState } from "react";
+import type { PDFDocumentProxy, RenderTask } from "pdfjs-dist";
+import { ChevronLeft, ChevronRight, Download, FileText, X } from "lucide-react";
 import cv from "../assets/Subhasish-Bose-CV.pdf";
-import "../styles/CVModal.css";
+import worker from "pdfjs-dist/legacy/build/pdf.worker.min.mjs?url";
+import "./CVModal.css";
 
 export const CVModal = () => {
   const ref = useRef<HTMLDialogElement>(null);
@@ -18,7 +18,7 @@ export const CVModal = () => {
           setOpen(true);
         }}
       >
-        View CV (PDF) <FileText size={17} aria-hidden />
+        View CV <FileText size={17} aria-hidden />
       </button>
       <dialog
         ref={ref}
@@ -56,7 +56,7 @@ const Preview = () => {
   useEffect(() => {
     let active = true;
     let destroy = () => {};
-    import("pdfjs-dist")
+    import("pdfjs-dist/legacy/build/pdf.mjs")
       .then((lib) => {
         if (!active) return;
         lib.GlobalWorkerOptions.workerSrc = worker;
@@ -68,7 +68,8 @@ const Preview = () => {
           if (active) setPdf(doc);
         });
       })
-      .catch(() => {
+      .catch((err) => {
+        console.error(err.message);
         if (active) fail(true);
       });
     return () => {
@@ -99,7 +100,8 @@ const Preview = () => {
               .join(" "),
           );
       })
-      .catch(() => {
+      .catch((err) => {
+        console.error(err.message);
         if (active) fail(true);
       });
     return () => {
