@@ -19,7 +19,7 @@ export const photos = [
   [lab, "Computer lab", "Birmingham"],
   [team, "National Heart Centre team visit", "Singapore"],
 ];
-export const menu = ["Work", "Experience", "Education", "Gallery", "Contact"];
+export const menu = ["Work", "Experience", "Education","Certificates", "Gallery", "Contact"];
 export const work = [
   [
     "Motor control",
