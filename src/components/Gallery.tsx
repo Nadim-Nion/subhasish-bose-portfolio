@@ -1,6 +1,6 @@
-import { useState, useRef } from "react";
-import { photos } from "../data";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
+import { useRef, useState } from "react";
+import { photos } from "../data";
 export default () => {
   const [i, set] = useState(0),
     ref = useRef<HTMLDialogElement>(null);
@@ -8,7 +8,7 @@ export default () => {
     set((n) => (n + d + photos.length) % photos.length);
   return (
     <section id="Gallery">
-      <small>04 / Gallery</small>
+      <small>05 / Gallery</small>
       <h2>In the field & on campus</h2>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
         {photos.map(([src, alt, city], n) => (

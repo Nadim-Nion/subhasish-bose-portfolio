@@ -1,11 +1,12 @@
-import library from "./assets/BCU4.webp";
-import lab from "./assets/BCU2.1.webp";
+import certificateImage from "../src/assets/certificate.webp";
 import talk from "./assets/BCU1.webp";
+import lab from "./assets/BCU2.1.webp";
 import group from "./assets/BCU3.webp";
-import team from "./assets/Synergy2.webp";
-import board from "./assets/test.webp";
+import library from "./assets/BCU4.webp";
 import control from "./assets/Synergy1.webp";
+import team from "./assets/Synergy2.webp";
 import panel from "./assets/Synergy3.webp";
+import board from "./assets/test.webp";
 import type { Job } from "./types";
 
 export const photos = [
@@ -147,4 +148,19 @@ export const degrees = [
     "University of Asia Pacific · Dhaka",
     "Project — Smart Home Automation Using Microcontroller",
   ],
+];
+
+export const certificates = [
+  {
+    id: "professional-ux-ui-design",
+    title: "Professional UX/UI Design",
+    issuer: "Creative IT Institute",
+    type: "Certificate of Recognition",
+    grade: "A",
+    duration: "13 May – 20 September 2026",
+    issuedDate: "31 December 2026",
+    image: certificateImage,
+    description:
+      "Successfully completed professional training in UX/UI Design at Creative IT Institute, achieving Grade A.",
+  },
 ];
