@@ -3,6 +3,7 @@ import talk from "./assets/BCU1.webp";
 import lab from "./assets/BCU2.1.webp";
 import group from "./assets/BCU3.webp";
 import library from "./assets/BCU4.webp";
+import subhasishDP from "./assets/subhasish-dp.webp";
 import control from "./assets/Synergy1.webp";
 import team from "./assets/Synergy2.webp";
 import panel from "./assets/Synergy3.webp";
@@ -10,6 +11,7 @@ import board from "./assets/test.webp";
 import type { Job } from "./types";
 
 export const photos = [
+  [subhasishDP, "Subhasish Bose", "Birmingham"],
   [library, "University library", "Birmingham"],
   [board, "Distribution board testing", "Singapore"],
   [talk, "Classroom presentation", "Birmingham"],
@@ -19,7 +21,14 @@ export const photos = [
   [lab, "Computer lab", "Birmingham"],
   [team, "National Heart Centre team visit", "Singapore"],
 ];
-export const menu = ["Work", "Experience", "Education","Certificates", "Gallery", "Contact"];
+export const menu = [
+  "Work",
+  "Experience",
+  "Education",
+  "Certificates",
+  "Gallery",
+  "Contact",
+];
 export const work = [
   [
     "Motor control",

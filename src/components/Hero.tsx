@@ -54,7 +54,7 @@ export const Hero = () => {
               <img
                 fetchPriority="high"
                 src={photos[0][0]}
-                alt="Subhasish Bose in the university library"
+                alt="Subhasish Bose's DP"
               />
             </div>
             <span className="chip">
